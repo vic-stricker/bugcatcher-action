@@ -1,0 +1,21 @@
+name: BugCatcher
+description: Relit chaque pull request, rejoue chaque alerte en environnement isolé et propose le correctif.
+author: BugCatcher
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  jeton:
+    description: Jeton du dépôt, créé dans votre espace BugCatcher (à stocker dans le secret BUGCATCHER_TOKEN).
+    required: true
+  api-url:
+    description: Adresse du service BugCatcher.
+    required: false
+    default: https://bugcatcher.ai
+  github-token:
+    description: Jeton GitHub utilisé pour commenter la pull request.
+    required: false
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: index.mjs
